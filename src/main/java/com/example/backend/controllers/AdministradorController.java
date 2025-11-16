@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
+@CrossOrigin(origins = "http://localhost:4200")
 public class AdministradorController {
 
     @Autowired
@@ -30,8 +31,7 @@ public class AdministradorController {
     }
 
     @DeleteMapping("/{id}")
-    public String eliminar(@PathVariable Long id) {
+    public void eliminar(@PathVariable Long id) {
         administradorService.eliminar(id);
-        return "Administrador eliminado";
     }
 }
